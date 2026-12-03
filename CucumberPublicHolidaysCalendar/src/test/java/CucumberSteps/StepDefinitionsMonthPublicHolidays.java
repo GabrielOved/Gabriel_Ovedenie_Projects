@@ -90,6 +90,20 @@ public class StepDefinitionsMonthPublicHolidays {
         }
     }
 
+    @Given("the year of {int} and month of {word}")
+    public void request_specific_year_month_holidays(Integer year, String month) {
+        try {
+            // Adding the year used in @Given to replace the value in requestedYear
+            this.requestedYear = year;
+            // Converting the month string used in @Given to a Month enum
+            this.requestedMonths.add(Month.valueOf(month.toUpperCase()));
+        } catch (IllegalArgumentException e) { // Exception handling for IllegalArgumentException and DateTimeException
+            // Message that gives a little insight to the user about the error and suggests to try again
+            System.err.println("Error occurred while requesting holiday: " + e.getMessage() + ". Please try again.\n");
+            throw e; // Throwing the exception so that the specific scenario is marked as Failed
+        }
+    }
+
 
     @When("asked for public holidays")
     public void retrieve_month_holidays() {

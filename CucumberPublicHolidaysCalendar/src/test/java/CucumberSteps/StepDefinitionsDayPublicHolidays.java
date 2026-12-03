@@ -11,10 +11,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 // Java time API for working with dates, months and years
-import java.time.DateTimeException;
-import java.time.LocalDate;
-import java.time.Month;
-import java.time.Year;
+import java.time.*;
 
 import java.util.*; // Java utility collections (List, Set, Map, etc.)
 
@@ -104,13 +101,17 @@ public class StepDefinitionsDayPublicHolidays {
                 .stream()
                 .filter(h -> !h.getDate().isBefore(requestedDay.getFirst()))
                 .sorted(Comparator.comparing(Holiday::getDate))
-                .limit(1)
+                .limit(3)
                 .toList(); // Filtering of the jollyday calendar for the first holiday that is equal or after a specified date
 
         Optional<Holiday> isDayHoliday = holidayService.getHolidays(requestedYear)
                 .stream()
                 .filter(h -> h.getDate().isEqual(requestedDay.getFirst()))
                 .min(Comparator.comparing(Holiday::getDate)); // Variable that checks if the specified date is a public holiday
+
+        Holiday firstWeekendDayHoliday = !holidays.isEmpty() ? holidays.get(0) : null;// Variable that takes the potentially first weekend holiday based on the search
+        Holiday secondWeekendDayHoliday = holidays.size() > 1 ? holidays.get(1) : null; // Variable that takes the potentially second weekend holiday based on the search
+        Holiday thirdWeekendDayHoliday = holidays.size() > 2 ? holidays.get(2) : null;// Variable that takes the potentially third weekend holiday based on the search
 
         // Check for the holiday list if there are no values and if the date is 26 December
         if (holidays.isEmpty() || (holidays.get(0).getDate().getMonth() == Month.DECEMBER && holidays.get(0).getDate().getDayOfMonth() == 26))
@@ -140,20 +141,33 @@ public class StepDefinitionsDayPublicHolidays {
                     .stream()
                     .filter(h -> !h.getDate().isBefore(requestedDay.getFirst()))
                     .sorted(Comparator.comparing(Holiday::getDate))
-                    .limit(2)
+                    .limit(3)
                     .toList(); // Filtering of the jollyday calendar for the first two holidays, with the first being equal or after a specified date
 
             Holiday firstDayHoliday = holidays.getFirst(); // Variable that takes the first holiday
             Holiday secondDayHoliday = holidays.get(1); // Variable that takes the second holiday
+            Holiday thirdDayHoliday = holidays.get(2);
 
-            System.out.println("Today is the " + firstDayHoliday.getDate() + " - " +
-                    firstDayHoliday.getDescription(Locale.ENGLISH) + " (" + firstDayHoliday.getDate().getDayOfWeek()
-                    + ") public holiday, " + "the next holiday is " + secondDayHoliday.getDate() + " - " +
-                    secondDayHoliday.getDescription(Locale.ENGLISH) + " (" + secondDayHoliday.getDate().getDayOfWeek()
-                    + ")."); // Print for the first and second holidays
-            System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility
-
-        } else if (holidays.get(0).getDate().getMonth() == Month.DECEMBER && holidays.get(0).getDate().getDayOfMonth() == 25) // Check that the specified date is 25 December
+            if ((secondDayHoliday.getDate().getDayOfWeek() == DayOfWeek.SATURDAY || secondDayHoliday.getDate().getDayOfWeek() == DayOfWeek.SUNDAY))
+            {
+                System.out.println("Today is the " + firstDayHoliday.getDate() + " - " +
+                        firstDayHoliday.getDescription(Locale.ENGLISH) + " (" + firstDayHoliday.getDate().getDayOfWeek()
+                        + ") public holiday, " + "the next holiday falls on a weekend " + secondDayHoliday.getDate() + " - " +
+                        secondDayHoliday.getDescription(Locale.ENGLISH) + " (" + secondDayHoliday.getDate().getDayOfWeek()
+                        + ")."); // Print for the first and second holidays
+                System.out.println("The public holiday after is " + thirdDayHoliday.getDate() + " - " +
+                        thirdDayHoliday.getDescription(Locale.ENGLISH) + " (" + thirdDayHoliday.getDate().getDayOfWeek()
+                        + ")."); // Print for the third holiday
+                System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility
+            } else {
+                System.out.println("Today is the " + firstDayHoliday.getDate() + " - " +
+                        firstDayHoliday.getDescription(Locale.ENGLISH) + " (" + firstDayHoliday.getDate().getDayOfWeek()
+                        + ") public holiday, " + "the next holiday is " + secondDayHoliday.getDate() + " - " +
+                        secondDayHoliday.getDescription(Locale.ENGLISH) + " (" + secondDayHoliday.getDate().getDayOfWeek()
+                        + ")."); // Print for the first and second holidays
+                System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility
+            }
+        } else if (holidays.get(0).getDate().getMonth() == Month.DECEMBER && holidays.get(0).getDate().getDayOfMonth() == 25) // Check that the next holiday is 25 December
         {
             holidays = holidayService.getHolidays(requestedYear)
                     .stream()
@@ -165,13 +179,38 @@ public class StepDefinitionsDayPublicHolidays {
             Holiday christmas = holidays.getFirst(); // Variable that takes the first day of Christmas
             Holiday secondDayChristmas = holidays.get(1); // Variable that takes the second day of Christmas
 
-            System.out.println("Today is " + christmas.getDescription(Locale.ENGLISH) + " - " + christmas.getDate()
+            System.out.println("Final holiday of the year is " + christmas.getDescription(Locale.ENGLISH) + " - " + christmas.getDate()
                     + " (" + christmas.getDate().getDayOfWeek()
-                    + "), " + "and tomorrow is " + secondDayChristmas.getDescription(Locale.ENGLISH) + " - " + secondDayChristmas.getDate()
+                    + ") and " + secondDayChristmas.getDescription(Locale.ENGLISH) + " - " + secondDayChristmas.getDate()
                     + " (" + secondDayChristmas.getDate().getDayOfWeek()
                     + ")."); // Print for the first and second day of Christmas
             System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility
-        } else {
+        } else if ((holidays.get(0).getDate().getDayOfWeek() == DayOfWeek.SATURDAY || holidays.get(0).getDate().getDayOfWeek() == DayOfWeek.SUNDAY)
+        && (holidays.get(1).getDate().getDayOfWeek() == DayOfWeek.SATURDAY || holidays.get(1).getDate().getDayOfWeek() == DayOfWeek.SUNDAY)) // Check that the next two holidays fall on a weekend
+        {
+
+            System.out.println("The next 2 public holidays fall on a weekend: " + firstWeekendDayHoliday.getDate() + " - " +
+                    firstWeekendDayHoliday.getDescription(Locale.ENGLISH) + " (" + firstWeekendDayHoliday.getDate().getDayOfWeek()
+                    + "), " + secondWeekendDayHoliday.getDate() + " - " +
+                    secondWeekendDayHoliday.getDescription(Locale.ENGLISH) + " (" + secondWeekendDayHoliday.getDate().getDayOfWeek()
+                    + ")."); // Print for the first two holidays that fall on a weekend
+            System.out.println("The public holiday after is " + thirdWeekendDayHoliday.getDate() + " - " +
+                    thirdWeekendDayHoliday.getDescription(Locale.ENGLISH) + " (" + thirdWeekendDayHoliday.getDate().getDayOfWeek()
+                    + ")."); // Print for the third holiday that does not fall on a weekend
+            System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility
+        }
+        else if (holidays.get(0).getDate().getDayOfWeek() == DayOfWeek.SATURDAY || holidays.get(0).getDate().getDayOfWeek() == DayOfWeek.SUNDAY)
+        {
+            System.out.println("The next public holiday falls on a weekend, " + firstWeekendDayHoliday.getDate() + " - " +
+                    firstWeekendDayHoliday.getDescription(Locale.ENGLISH) + " (" + firstWeekendDayHoliday.getDate().getDayOfWeek()
+                            + ")."); // Print for the first two holidays that fall on a weekend
+            System.out.println("The public holiday after is " + secondWeekendDayHoliday.getDate() + " - " +
+                    secondWeekendDayHoliday.getDescription(Locale.ENGLISH) + " (" + secondWeekendDayHoliday.getDate().getDayOfWeek()
+                    + ")."); // Print for the second holiday
+            System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility
+        }
+        else
+        {
             Holiday holiday = holidays.getFirst(); // Variable that takes the first holiday
             System.out.println("The next public holiday is " + holiday.getDate() + " - " +
                     holiday.getDescription(Locale.ENGLISH) + " (" + holiday.getDate().getDayOfWeek()
@@ -253,8 +292,8 @@ public class StepDefinitionsDayPublicHolidays {
                 holidaysPrint = holidayString.toString();  // Converting the StringBuilder to string
                 System.out.println(holidaysPrint); // Printing the string in holidaysPrint
                 System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility
-            } else if (holidays.get(0).getDate().getMonth() == Month.DECEMBER && holidays.get(0).getDate().getDayOfMonth() == 25) { // Check that the specified date is 25 December
-                holidays = holidayService.getHolidays(requestedYear)
+            } else if (holidays.get(0).getDate().getMonth() == Month.DECEMBER && holidays.get(0).getDate().getDayOfMonth() == 25) // Check that the next holiday is 25 December
+              {   holidays = holidayService.getHolidays(requestedYear)
                         .stream()
                         .filter(h -> !h.getDate().isBefore(requestedDay.getFirst()))
                         .sorted(Comparator.comparing(Holiday::getDate))
@@ -264,9 +303,9 @@ public class StepDefinitionsDayPublicHolidays {
                 Holiday christmas = holidays.getFirst(); // Variable that takes the first day of Christmas
                 Holiday secondDayChristmas = holidays.get(1); // Variable that takes the second day of Christmas
 
-                System.out.println("Today is " + christmas.getDescription(Locale.ENGLISH) + " - " + christmas.getDate()
+                System.out.println("Final holiday of the year is " + christmas.getDescription(Locale.ENGLISH) + " - " + christmas.getDate()
                         + " (" + christmas.getDate().getDayOfWeek()
-                        + "), " + "and tomorrow is " + secondDayChristmas.getDescription(Locale.ENGLISH) + " - " + secondDayChristmas.getDate()
+                        + ") and " + secondDayChristmas.getDescription(Locale.ENGLISH) + " - " + secondDayChristmas.getDate()
                         + " (" + secondDayChristmas.getDate().getDayOfWeek()
                         + ")."); // Print for the first and second day of Christmas
                 System.out.println("<" + "-".repeat(59) + ">"); // Print for separator to provide better result visibility

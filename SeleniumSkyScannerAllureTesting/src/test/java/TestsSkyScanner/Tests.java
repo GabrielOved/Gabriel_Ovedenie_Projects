@@ -43,10 +43,15 @@ public class Tests extends Selenium {
         System.out.println("Running flightTypeTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException 
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
 
 
@@ -64,7 +69,7 @@ public class Tests extends Selenium {
                 "//button[contains(@title, 'Selectează tipul de călătorie')]")).click(); // Locating then clicking the flight type dropdown
         driver.findElement(By.xpath(
                 "//span[contains(., 'Destinații multiple') and contains(@class,'BpkText')]")).click(); // Locating then clicking the final option from the dropdown
-        
+
     }
 
     @Severity(SeverityLevel.BLOCKER) // Marks this test as critical (BLOCKER) in Allure reporting
@@ -79,10 +84,15 @@ public class Tests extends Selenium {
         System.out.println("Running fromToFlightTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
 
 
@@ -145,10 +155,15 @@ public class Tests extends Selenium {
         System.out.println("Running leavingArrivalDateTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
 
 
@@ -195,10 +210,15 @@ public class Tests extends Selenium {
         System.out.println("Running travelerAndCabinTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
 
         driver.findElement(By.xpath(
@@ -210,14 +230,14 @@ public class Tests extends Selenium {
                 "//*[contains(@class,'_SearchControlBtn') " +
                         "and contains(@class,'_Traveller') and @data-testid='traveller-button']")).click(); // Locating then clicking the traveler and cabin amount button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Mărește numărul de adulți']")).click(); // Locating then clicking the add adult number button
+                "and @aria-label='Mărește numărul de adulți, Cu vârsta peste18 ani']")).click(); // Locating then clicking the add adult number button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Micșorează numărul de adulți']")).click(); // Locating then clicking the subtract adult number button
+                "and @aria-label='Micșorează numărul de adulți, Cu vârsta peste18 ani']")).click(); // Locating then clicking the subtract adult number button
 
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Mărește numărul de copii']")).click(); // Locating then clicking the add child number button
+                "and @aria-label='Mărește numărul de copii, Cu vârsta cuprinsă între 0 și 17 ani']")).click(); // Locating then clicking the add child number button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Micșorează numărul de copii']")).click(); // Locating then clicking the subtract child number button
+                "and @aria-label='Micșorează numărul de copii, Cu vârsta cuprinsă între 0 și 17 ani']")).click(); // Locating then clicking the subtract child number button
 
 
         driver.findElement(By.xpath(
@@ -228,14 +248,14 @@ public class Tests extends Selenium {
                 "//*[contains(@class,'_SearchControlBtn') " +
                         "and contains(@class,'_Traveller') and @data-testid='traveller-button']")).click(); // Locating then clicking the traveler and cabin amount button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Mărește numărul de adulți']")).click(); // Locating then clicking the add adult number button
+                "and @aria-label='Mărește numărul de adulți, Cu vârsta peste18 ani']")).click(); // Locating then clicking the add adult number button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Micșorează numărul de adulți']")).click(); // Locating then clicking the subtract adult number button
+                "and @aria-label='Micșorează numărul de adulți, Cu vârsta peste18 ani']")).click(); // Locating then clicking the subtract adult number button
 
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Mărește numărul de copii']")).click(); // Locating then clicking the add child number button
+                "and @aria-label='Mărește numărul de copii, Cu vârsta cuprinsă între 0 și 17 ani']")).click(); // Locating then clicking the add child number button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button')" +
-                " and @aria-label='Micșorează numărul de copii']")).click(); // Locating then clicking the subtract child number button
+                " and @aria-label='Micșorează numărul de copii, Cu vârsta cuprinsă între 0 și 17 ani']")).click(); // Locating then clicking the subtract child number button
 
 
         driver.findElement(By.xpath(
@@ -246,14 +266,14 @@ public class Tests extends Selenium {
                 "//*[contains(@class,'_SearchControlBtn') " +
                         "and contains(@class,'_MultiCityTraveller') and @data-testid='traveller-button']")).click(); // Locating then clicking the traveler and cabin amount button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Mărește numărul de adulți']")).click(); // Locating then clicking the add adult number button
+                "and @aria-label='Mărește numărul de adulți, Cu vârsta peste18 ani']")).click(); // Locating then clicking the add adult number button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Micșorează numărul de adulți']")).click(); // Locating then clicking the subtract adult number button
+                "and @aria-label='Micșorează numărul de adulți, Cu vârsta peste18 ani']")).click(); // Locating then clicking the subtract adult number button
 
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Mărește numărul de copii']")).click(); // Locating then clicking the add child number button
+                "and @aria-label='Mărește numărul de copii, Cu vârsta cuprinsă între 0 și 17 ani']")).click(); // Locating then clicking the add child number button
         driver.findElement(By.xpath("//button[contains(@class,'bpk-button') " +
-                "and @aria-label='Micșorează numărul de copii']")).click(); // Locating then clicking the subtract child number button
+                "and @aria-label='Micșorează numărul de copii, Cu vârsta cuprinsă între 0 și 17 ani']")).click(); // Locating then clicking the subtract child number button
     }
 
     @Severity(SeverityLevel.NORMAL) // Marks this test as critical (NORMAL) in Allure reporting
@@ -268,10 +288,15 @@ public class Tests extends Selenium {
         System.out.println("Running nearbyAirportsTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
 
         driver.findElement(By.xpath(
@@ -280,9 +305,9 @@ public class Tests extends Selenium {
                 "//span[contains(., 'Doar dus') and contains(@class,'BpkText')]")).click(); // Locating then clicking the first option from the dropdown
 
         driver.findElement(By.cssSelector(
-                "input[name='origin-nearby-airports'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for the FROM Flight nearby airport
+                "label:has(input[name='origin-nearby-airports']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for the FROM Flight nearby airport
         driver.findElement(By.cssSelector(
-                "input[name='destination-nearby-airports'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for the TO Flight nearby airports
+                "label:has(input[name='destination-nearby-airports']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for the TO Flight nearby airports
 
 
         driver.findElement(By.xpath(
@@ -291,9 +316,9 @@ public class Tests extends Selenium {
                 "//span[contains(., 'Dus-întors') and contains(@class,'BpkText')]")).click(); // Locating then clicking the second option from the dropdown
 
         driver.findElement(By.cssSelector(
-                "input[name='origin-nearby-airports'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for the FROM Flight nearby airport
+                "label:has(input[name='origin-nearby-airports']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for the FROM Flight nearby airport
         driver.findElement(By.cssSelector(
-                "input[name='destination-nearby-airports'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for the TO Flight nearby airports
+                "label:has(input[name='destination-nearby-airports']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for the TO Flight nearby airports
     }
 
     @Severity(SeverityLevel.NORMAL) // Marks this test as critical (NORMAL) in Allure reporting
@@ -303,15 +328,19 @@ public class Tests extends Selenium {
     @Feature("Feature7: Direct flights") // Specifies the feature being tested
     @Story("Story:Direct flights checkbox") // Describes the specific user story for this test
     @Step("Verify Direct flights checkbox") // Logs this action as a step in the test report
-    public void directFlightsTest() throws NoSuchElementException
-    {
+    public void directFlightsTest() throws NoSuchElementException{
         System.out.println("Running directFlightsTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
 
         driver.findElement(By.xpath(
@@ -320,9 +349,9 @@ public class Tests extends Selenium {
                 "//span[contains(., 'Doar dus') and contains(@class,'BpkText')]")).click(); // Locating then clicking the first option from the dropdown
 
         driver.findElement(By.cssSelector(
-                "input[name='prefer-directs'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for direct flights
+                "label:has(input[name='prefer-directs']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for direct flights
         driver.findElement(By.cssSelector(
-                "input[name='prefer-directs'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for direct flights
+                "label:has(input[name='prefer-directs']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for direct flights
 
 
         driver.findElement(By.xpath(
@@ -331,48 +360,75 @@ public class Tests extends Selenium {
                 "//span[contains(., 'Dus-întors') and contains(@class,'BpkText')]")).click(); // Locating then clicking the second option from the dropdown
 
         driver.findElement(By.cssSelector(
-                "input[name='prefer-directs'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for direct flights
+                "label:has(input[name='prefer-directs']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for direct flights
         driver.findElement(By.cssSelector(
-                "input[name='prefer-directs'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the checkbox for direct flights
+                "label:has(input[name='prefer-directs']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for direct flights
     }
 
     @Severity(SeverityLevel.NORMAL) // Marks this test as critical (NORMAL) in Allure reporting
-    @Test(priority=3, description="Verify add Hotel checkbox") // Defines this as a test case with execution priority and description
-    @Description("Verification for the add Hotel checkbox.") // Provides a detailed explanation of what the test validates
+    @Test(priority=3, description="Verify add Baggage checkboxes") // Defines this as a test case with execution priority and description
+    @Description("Verification for the add Baggage checkboxes.") // Provides a detailed explanation of what the test validates
     @Epic("EP001") // Groups this test under the EP001 Epic
-    @Feature("Feature8: Add Hotel") // Specifies the feature being tested
-    @Story("Story:Add Hotel checkbox") // Describes the specific user story for this test
-    @Step("Verify add Hotel checkbox") // Logs this action as a step in the test report
-    public void addHotelTest() throws NoSuchElementException
-    {
-        System.out.println("Running addHotelTest"); // Print to keep the user informed throughout the process
+    @Feature("Feature8: Add Baggage") // Specifies the feature being tested
+    @Story("Story:Add Baggage checkboxes") // Describes the specific user story for this test
+    @Step("Verify add Baggage checkboxes") // Logs this action as a step in the test report
+    public void addBaggageTest() throws NoSuchElementException {
+        System.out.println("Running addBaggageTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
+
         driver.findElement(By.xpath(
                 "//button[contains(@title, 'Selectează tipul de călătorie')]")).click(); // Locating then clicking the flight type dropdown
         driver.findElement(By.xpath(
                 "//span[contains(., 'Doar dus') and contains(@class,'BpkText')]")).click(); // Locating then clicking the first option from the dropdown
 
-        driver.findElement(By.cssSelector(
-                "input[name='parallel-search-option'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the add hotel to the search checkbox
-        driver.findElement(By.cssSelector(
-                "input[name='parallel-search-option'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the add hotel to the search checkbox
+        driver.findElement(By.xpath(
+                "//*[contains(@class,'_SearchControlBtn') and contains(@class,'_DesktopBtn')" +
+                        "and @data-testid='depart-btn']")).click(); // Locating then clicking the flight Leaving calendar dropdown
+        driver.findElement(By.xpath(
+                "//button[contains(@aria-controls,'panel-0')]")).click(); // Locating then clicking the specific date button in the dropdown
 
+        driver.findElement(By.xpath(
+                "(//button[contains(@class,'CustomCalendar_today')])")).click(); // Locating then clicking the button for the today's day in the dropdown
+        driver.findElement(By.cssSelector(
+                "button[title='Bagaje']")).click();  // Locating then clicking the baggage type dropdown
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-cabin-bag']")).click(); // Locating then clicking the add cabin bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-cabin-bag']")).click(); // Locating then clicking the add cabin bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-checked-bag']")).click(); // Locating then clicking the checked bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-checked-bag']")).click(); // Locating then clicking the checked bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "button[title='Bagaje']")).click();  // Locating then clicking the baggage type dropdown
 
         driver.findElement(By.xpath(
                 "//button[contains(@title, 'Selectează tipul de călătorie')]")).click(); // Locating then clicking the flight type dropdown
         driver.findElement(By.xpath(
                 "//span[contains(., 'Dus-întors') and contains(@class,'BpkText')]")).click(); // Locating then clicking the second option from the dropdown
-
         driver.findElement(By.cssSelector(
-                "input[name='parallel-search-option'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the add hotel to the search checkbox
+                "button[title='Bagaje']")).click();  // Locating then clicking the baggage type dropdown
         driver.findElement(By.cssSelector(
-                "input[name='parallel-search-option'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the add hotel to the search checkbox
+                "input[name='baggage-cabin-bag']")).click(); // Locating then clicking the add cabin bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-cabin-bag']")).click(); // Locating then clicking the add cabin bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-checked-bag']")).click(); // Locating then clicking the checked bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-checked-bag']")).click(); // Locating then clicking the checked bag to the search checkbox
+        driver.findElement(By.cssSelector(
+                "button[title='Bagaje']")).click();  // Locating then clicking the baggage type dropdown
     }
 
     @Severity(SeverityLevel.BLOCKER) // Marks this test as critical (BLOCKER) in Allure reporting
@@ -388,10 +444,15 @@ public class Tests extends Selenium {
         System.out.println("Running searchButtonTest"); // Print to keep the user informed throughout the process
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10)); // Tells Selenium to wait up to 10 seconds when searching for elements before throwing NoSuchElementException
         List<WebElement> cookies = driver.findElements(By.xpath(
-                "//*[@data-tracking-element-id='cookie_banner_essential_only']")); // List containing the essential cookie element that appears when creating a new browser instance
+                "//*[@data-testid='consentBannerRejectAll']")); // List containing the essential cookie element that appears when creating a new browser instance
         if (!cookies.isEmpty()) // Verification if the list is empty to not throw an exception when running all tests simultaneously
         {
-            cookies.get(0).click(); // Clicking the cookie element
+            cookies.get(0).click();// Clicking the cookie element
+            List<WebElement> promotion = driver.findElements(By.xpath(
+                    "//*[@title='Închide fereastra modală']")); // List containing the promotion button element that appears when creating a new browser instance
+            if (!promotion.isEmpty()) {
+                promotion.get(0).click();
+            }
         }
 
 
@@ -404,7 +465,13 @@ public class Tests extends Selenium {
         driver.findElement(By.id("destinationInput-input")).sendKeys(Keys.CONTROL + "a"); // Selecting everything in the TO text box
         driver.findElement(By.id("destinationInput-input")).sendKeys(Keys.DELETE); // Deleting everything that was selected in the TO text box to account for airport carryover
         driver.findElement(By.cssSelector(
-                "input[name='parallel-search-option'][class*='BpkCheckbox_bpk-checkbox__input']")).click(); // Locating then clicking the add hotel to the search checkbox to account for carryover when changing flight types
+                "button[title='Bagaje']")).click();  // Locating then clicking the baggage type dropdown
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-cabin-bag']")).click(); // Locating then clicking the add cabin bag to the search checkbox to account for carryover when changing flight types
+        driver.findElement(By.cssSelector(
+                "input[name='baggage-checked-bag']")).click(); // Locating then clicking the add checked bag to the search checkbox to account for carryover when changing flight types
+        driver.findElement(By.cssSelector(
+                "button[title='2 bagaje']")).click();  // Locating then clicking the baggage type dropdown with 2 baggage selected
         driver.findElement(By.id("originInput-input")).sendKeys("Bucureşti"); // Sending the value in the FROM Flight text box
         List<WebElement> origin = driver.findElements(
                         By.xpath("//*[contains(@id,'originInput-menu')]//*[@role='option']")); // List containing all the elements to properly select a FROM Flight airport using the written text
@@ -422,6 +489,8 @@ public class Tests extends Selenium {
         driver.findElement(By.xpath(
                 "//*[contains(@class,'_SearchControlBtn') and contains(@class,'_DesktopBtn')" +
                         "and @data-testid='depart-btn']")).click(); // Locating then clicking the flight Leaving calendar dropdown
+        driver.findElement(By.xpath(
+                "//button[contains(@class,'bpk-segmented-control--canvas-default-rightOfOption')]")).click(); // Locating then clicking the flexible dates button in the dropdown
         List<WebElement> months = driver.findElements(By.xpath("//*[@data-testid='month-item']")); // List containing all the month items from the calendar dropdown
         months.get(0).click(); // Clicking the first month element
         months = driver.findElements(By.xpath("//*[@data-testid='month-item']")); // Refreshing the list after locating the initial month items as to not raise an NoSuchElementException
@@ -431,8 +500,8 @@ public class Tests extends Selenium {
                 "//*[@data-testid='CalendarSearchButton']")).click(); // Locating and clicking the apply calendar dropdown changes
 
 
-        driver.findElement(By.xpath("//input[@name='prefer-directs' " +
-                "and contains(@class,'BpkCheckbox_bpk-checkbox__input')]")).click(); // Locating then clicking the checkbox for direct flights
+        driver.findElement(By.cssSelector(
+                "label:has(input[name='prefer-directs']) div[data-scope='checkbox']")).click(); // Locating then clicking the checkbox for direct flights
         driver.findElement(By.xpath(
                 "//*[contains(@class,'_DesktopCTA')]")).click(); // Locating then clicking the Search Flight button
         Thread.sleep(2000); // Pauses test execution for 2 seconds (2000 milliseconds)

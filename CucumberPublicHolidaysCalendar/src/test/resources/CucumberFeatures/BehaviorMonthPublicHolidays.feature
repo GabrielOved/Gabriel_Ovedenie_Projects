@@ -23,3 +23,8 @@ Feature: Print holidays for given months
     Given the months from February to September
     When asked for public holidays
     Then the result should contain the public holidays
+
+  Scenario: Get the next holidays for the year 2025 and the month of May
+    Given the year of 2025 and month of May
+    When asked for public holidays
+    Then the result should contain the public holidays

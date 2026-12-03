@@ -16,3 +16,5 @@ build/
 gradle/
 # js modules
 node_modules/
+# Vite cache
+.vite/
