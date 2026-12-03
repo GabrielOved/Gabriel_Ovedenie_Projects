@@ -34,7 +34,7 @@ class ThermoenergeticIssue:
         response = requests.get(self.url, headers=headers)  # call to the site API to approve the connection
         content = response.content  # content of the webpage
         filters = BeautifulSoup(content, "html.parser")  # function that reads html content of the webpage
-        address = re.compile(fr"({self.street_name} - \s*.+?)(?:\s*•|\s*Deficienta)")  # search for the specified street using a regex that takes into account addresses at the start/middle/end of the cell
+        address = re.compile(fr"({self.street_name} - \s*.+?)(?=\s*•|\s*(?:Deficienta|Oprire))") # search for the specified street using a regex that takes into account addresses at the start/middle/end of the cell
         for i, tag in enumerate(filters.find("div", id="ST")):  # for loop to narrow down the search in the html body
             for f, adr in enumerate(address.findall(tag.text)):  # for loop to check each line for the street name
                 cont += ((adr + '\n' + '<br>') if self.street_name in tag.text else '')  # the address/addresses is added to the contents of the email
