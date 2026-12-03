@@ -260,7 +260,7 @@ export default function EditAgenda() { // Main component
                 // Check if item matches search text
                 const matchesSearch =
                   item.title.toLowerCase().includes(query) ||
-                  item.date.toLowerCase().includes(query) ||
+                  item.date_time.replace("T", " ").replace("Z", "").toLowerCase().includes(query) ||
                   item.type.toLowerCase().includes(query);
 
                 // Check date filter (if selected)
@@ -295,7 +295,7 @@ export default function EditAgenda() { // Main component
                       {/* Title Frontend Output*/}
                       <div className="Agenda-title">{agenda.title}</div>
                       {/* Date formatting (replace T and Z for readability) */}
-                      <div className="Agenda-datetime">📅: {agenda.date_time.replace("T", ", ").replace("Z", "")}</div>
+                      <div className="Agenda-datetime">📅: {agenda.date_time.replace("T", " ").replace("Z", "")}</div>
                       {/* Type Frontend Output*/}
                       <div className="Agenda-type">Type: {agenda.type}</div>
                     </div>

@@ -35,8 +35,18 @@ Feature: Print next holiday
     When asked for the next public holiday
     Then the result should contain the next holiday
 
+  Scenario: Get the next holiday using the year of 2024 and the month of January and the 5th day as the starting point
+    Given the year of 2024 and month of January and the 05 day
+    When asked for the next public holiday
+    Then the result should contain the next holiday
+
   Scenario: Get the next holiday using the year of 2027 and month of April and the 30th day as the starting point
     Given the year of 2027 and month of April and the 30 day
+    When asked for the next public holiday
+    Then the result should contain the next holiday
+
+  Scenario: Get the next holiday using the year of 2027 and the month of May and the 1st day as the starting point
+    Given the year of 2027 and month of May and the 01 day
     When asked for the next public holiday
     Then the result should contain the next holiday
 
